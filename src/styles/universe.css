@@ -1,0 +1,216 @@
+/* ============ REROLL control + active-universe indicator ============ */
+.universe-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+.reroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text);
+  background: rgb(10 16 48 / 0.6);
+  border: 1px solid var(--line-strong);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast),
+    border-color var(--dur-fast),
+    transform var(--dur-fast);
+}
+.reroll:hover {
+  background: rgb(45 226 255 / 0.14);
+}
+.reroll:active {
+  transform: translateY(1px);
+}
+.reroll__glyph {
+  display: inline-block;
+  color: var(--magenta);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.reroll:hover .reroll__glyph,
+.reroll:focus-visible .reroll__glyph {
+  transform: rotate(180deg);
+}
+
+.universe-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 1px dashed var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.universe-indicator__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  animation: indicator-pulse 2.4s ease-in-out infinite;
+}
+.universe-indicator__short {
+  display: none;
+}
+@keyframes indicator-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 640px) {
+  .reroll {
+    padding: 0 8px;
+    letter-spacing: 0.08em;
+  }
+  /* Keep the full label for assistive technology; show the short one visually. */
+  .universe-indicator__long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .universe-indicator__short {
+    display: inline;
+  }
+  .universe-indicator {
+    padding: 0 6px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ============ Universe transition overlay ============ */
+.universe-transition {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-dialog) + 5);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  overflow: hidden;
+}
+.universe-transition[data-mode='fade'] {
+  background: var(--bg-0);
+}
+.universe-transition[data-mode='fade'] .ut-bands,
+.universe-transition[data-mode='fade'] .ut-wipe,
+.universe-transition[data-mode='fade'] .ut-scan,
+.universe-transition[data-mode='wipe'] .ut-bands,
+.universe-transition[data-mode='wipe'] .ut-scan,
+.universe-transition[data-mode='signal'] .ut-wipe {
+  display: none;
+}
+
+/* Signal: analog interference toward Cyberpunk */
+.ut-bands {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+}
+.ut-band {
+  display: block;
+  background: #04050c;
+  box-shadow:
+    inset 0 1px 0 rgb(45 226 255 / 0.65),
+    inset 0 -1px 0 rgb(255 79 210 / 0.5);
+}
+.ut-band:nth-child(3n) {
+  background: repeating-linear-gradient(0deg, #04050c 0 2px, #0a1030 2px 4px);
+}
+.ut-scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 40%, rgb(45 226 255 / 0.35) 50%, transparent 60%);
+  visibility: hidden;
+}
+
+/* Wipe: a manga panel slides across toward Retro Anime */
+.ut-wipe {
+  position: absolute;
+  inset: 0 -45%;
+}
+.ut-wipe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgb(20 17 13 / 0.18) 1.4px, transparent 1.6px) 0 0 / 9px 9px,
+    #efe6d2;
+  border-inline: 16px solid #14110d;
+  transform: skewX(-14deg);
+}
+.ut-wipe__stripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 58%;
+  width: 4%;
+  background: #d8372a;
+  transform: skewX(-14deg);
+}
+
+.ut-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  visibility: hidden;
+  text-align: center;
+}
+.ut-label__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.3em;
+}
+.ut-label__name {
+  font-size: clamp(2.2rem, 1rem + 6vw, 5.5rem);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.universe-transition[data-to='cyberpunk'] .ut-label__kicker {
+  color: var(--cyan);
+}
+.universe-transition[data-to='cyberpunk'] .ut-label__name {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e8ecf8;
+  text-shadow:
+    3px 0 rgb(255 79 210 / 0.7),
+    -3px 0 rgb(45 226 255 / 0.7);
+}
+.universe-transition[data-to='anime'] .ut-label__kicker {
+  color: #b8281d;
+}
+.universe-transition[data-to='anime'] .ut-label__name {
+  font-family: 'Anton', 'Impact', sans-serif;
+  letter-spacing: 0.03em;
+  color: #14110d;
+}
+.universe-transition[data-mode='fade'] .ut-label__name,
+.universe-transition[data-mode='fade'] .ut-label__kicker {
+  color: var(--text);
+  text-shadow: none;
+}

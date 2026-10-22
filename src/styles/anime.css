@@ -1,0 +1,799 @@
+/*
+ * RETRO ANIME UNIVERSE
+ * An original late-80s / 90s science-fiction manga treatment: ink and paper,
+ * emergency red, burnt orange, a restrained terminal green, industrial gray.
+ * Everything is scoped to [data-universe='anime']; Cyberpunk styles are untouched.
+ *
+ * Color roles: red = navigation, focus, alerts · orange = flows and highlights ·
+ * green = AI / terminal · cream paper = professional content panels.
+ */
+:root[data-universe='anime'] {
+  color-scheme: dark;
+  --ink: #0b0a09;
+  --ink-2: #14110d;
+  --paper: #efe6d2;
+  --paper-2: #e3d8c0;
+  --red: #ff5a46;
+  --red-deep: #d8372a;
+
+  --bg-0: #0b0a09;
+  --bg-1: #161310;
+  --bg-2: #241f19;
+  --surface: rgb(11 10 9 / 0.92);
+  --surface-strong: rgb(11 10 9 / 0.96);
+  --line: rgb(239 230 210 / 0.24);
+  --line-strong: rgb(255 90 70 / 0.75);
+
+  --text: #efe6d2;
+  --text-dim: #cfc4ab;
+  --text-faint: #a39a86;
+
+  --cyan: #ff5a46;
+  --magenta: #f0883e;
+  --violet: #8fdc78;
+  --amber: #f2c46b;
+  --accent: var(--cyan);
+
+  --glow-sm: none;
+  --glow-md: none;
+  --text-glow: none;
+
+  --font-display: 'Anton', 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+  --cut: 0px;
+}
+
+[data-universe='anime'] body {
+  background: var(--ink);
+}
+
+[data-universe='anime'] ::selection {
+  background: var(--red);
+  color: var(--ink);
+}
+
+[data-universe='anime'] :focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ============ Illustrated world ============ */
+.anime-world {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-world);
+  pointer-events: none;
+  background: #0b0a09;
+  overflow: hidden;
+}
+.anime-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.anime-plates,
+.plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plate {
+  opacity: var(--pr, 0);
+  visibility: hidden;
+}
+
+.par-far {
+  transform: translateY(calc(var(--p, 0) * -24px));
+}
+.par-mid {
+  transform: translateY(calc(var(--p, 0) * -70px));
+}
+.par-near {
+  transform: translateY(calc(var(--p, 0) * -150px));
+}
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--r, 0));
+}
+.reveal {
+  opacity: var(--r, 0);
+}
+.focus {
+  opacity: var(--fo, 0);
+}
+.drawer {
+  transform: translate(calc(var(--fo, 0) * -16px), calc(var(--fo, 0) * 22px));
+}
+.train {
+  transform: translateX(calc(var(--track, 0) * 720px));
+}
+.capsule {
+  transform: translateY(calc(var(--s0, 0) * 330px));
+  opacity: calc(var(--s0, 0) * (1 - var(--s1, 0)));
+}
+.state-offline {
+  opacity: calc(var(--s2, 0) * (1 - var(--s4, 0)));
+}
+.crane-boom {
+  transform-box: view-box;
+  transform: rotate(calc(var(--p, 0) * -9deg));
+}
+.stamp-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(1.35 - var(--r, 0) * 0.35));
+}
+
+/* Ambient motion, limited to small mechanical details (stops under reduced motion). */
+.spin {
+  transform-box: view-box;
+  animation: anime-spin 16s linear infinite;
+}
+.scanner {
+  animation: anime-scanner 2.4s ease-in-out infinite alternate;
+}
+.flow-dash {
+  stroke-dasharray: 0.035 0.065;
+  animation: anime-flow 2.6s linear infinite;
+}
+.blink {
+  animation: anime-blink 1.8s steps(2, jump-none) infinite;
+}
+.steam {
+  animation: anime-steam 7s ease-in-out infinite alternate;
+}
+.alarm {
+  animation: anime-alarm 3.2s ease-in-out infinite alternate;
+}
+.wave {
+  opacity: calc(var(--pr, 0) * 0.85);
+  animation: anime-wave 2.4s ease-out infinite;
+}
+.wave-1 {
+  animation-delay: 0.4s;
+}
+.wave-2 {
+  animation-delay: 0.8s;
+}
+@keyframes anime-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes anime-scanner {
+  from {
+    transform: translateY(-46px);
+  }
+  to {
+    transform: translateY(46px);
+  }
+}
+@keyframes anime-flow {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes anime-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes anime-steam {
+  to {
+    transform: translate(18px, -14px);
+  }
+}
+@keyframes anime-alarm {
+  from {
+    opacity: 0.55;
+  }
+}
+@keyframes anime-wave {
+  from {
+    stroke-opacity: 1;
+  }
+  to {
+    stroke-opacity: 0.1;
+  }
+}
+
+/* SVG typography */
+.lbl {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: #efe6d2;
+}
+.lbl-ink {
+  fill: #14110d;
+}
+.lbl-red {
+  fill: #d8372a;
+}
+.lbl-green {
+  fill: #7fd66a;
+}
+.lbl-orange {
+  fill: #e2742b;
+}
+.lbl-small {
+  font-size: 12px;
+}
+.lbl-year {
+  font-size: 17px;
+}
+.lbl-big {
+  font-family: 'Anton', 'Impact', sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: 0.04em;
+}
+
+/* Section hand-over: a manga panel sweeps across (position comes from the scroll). */
+.anime-wipe {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  --w: 0;
+}
+.anime-wipe::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 70vw;
+  background:
+    radial-gradient(circle, rgb(239 230 210 / 0.08) 1.4px, transparent 1.6px) 0 0 / 9px 9px,
+    #14110d;
+  border-left: 10px solid #efe6d2;
+  border-right: 26px solid #d8372a;
+  transform: translateX(calc(160vw - var(--w) * 260vw)) skewX(-16deg);
+}
+.anime-wipe span {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(100deg, transparent 0 46px, rgb(239 230 210 / 0.1) 46px 48px);
+  opacity: sin(calc(var(--w) * 180deg));
+}
+
+/* Film grain + CRT texture + vignette */
+.anime-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: anime-grain 0.9s steps(4) infinite;
+}
+@keyframes anime-grain {
+  25% {
+    transform: translate(-3%, 2%);
+  }
+  50% {
+    transform: translate(2%, -4%);
+  }
+  75% {
+    transform: translate(-1%, 3%);
+  }
+}
+.anime-scan {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 4px),
+    radial-gradient(130% 100% at 50% 45%, transparent 58%, rgb(0 0 0 / 0.7) 100%);
+}
+
+/* ============ Navbar (same structure, ink-and-paper skin) ============ */
+[data-universe='anime'] .site-nav {
+  background: linear-gradient(180deg, rgb(11 10 9 / 0.96), rgb(11 10 9 / 0.75) 80%, transparent);
+}
+[data-universe='anime'] .brand__mark {
+  border: 2px solid var(--red);
+  color: var(--paper);
+  background: var(--ink);
+}
+[data-universe='anime'] .brand__mark span {
+  color: var(--red);
+}
+[data-universe='anime'] .brand__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+[data-universe='anime'] .site-nav__links a[aria-current='location']::after {
+  height: 3px;
+  background: var(--red);
+}
+[data-universe='anime'] .nav-button {
+  border: 2px solid var(--paper);
+  background: var(--ink);
+}
+[data-universe='anime'] .nav-button--accent {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--ink);
+}
+[data-universe='anime'] .scroll-progress__bar {
+  background: repeating-linear-gradient(90deg, var(--red) 0 14px, var(--paper) 14px 18px);
+}
+[data-universe='anime'] .reroll {
+  background: var(--paper);
+  color: var(--ink-2);
+  border: 2px solid var(--ink-2);
+  box-shadow: 3px 3px 0 var(--red);
+}
+[data-universe='anime'] .reroll:hover {
+  background: #fff6e2;
+}
+[data-universe='anime'] .reroll:active {
+  box-shadow: 1px 1px 0 var(--red);
+  transform: translate(2px, 2px);
+}
+[data-universe='anime'] .reroll__glyph {
+  color: var(--red-deep);
+}
+[data-universe='anime'] .universe-indicator {
+  border: 2px solid var(--red);
+  border-radius: 0;
+  color: var(--paper);
+  background: var(--ink);
+}
+[data-universe='anime'] .universe-indicator__dot {
+  border-radius: 1px;
+  background: var(--red);
+  box-shadow: none;
+}
+[data-universe='anime'] .site-nav__links {
+  background: transparent;
+}
+@media (max-width: 900px) {
+  [data-universe='anime'] .site-nav__links {
+    background: var(--ink);
+    border-bottom: 3px solid var(--red);
+  }
+}
+
+/* Section rail */
+[data-universe='anime'] .section-rail__index {
+  border: 2px solid var(--paper);
+  background: var(--ink);
+}
+[data-universe='anime'] .section-rail a[aria-current='location'] .section-rail__index {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--ink);
+}
+
+/* ============ Hero: the personnel file ============ */
+.anime-hero__sticky {
+  padding-inline: var(--gutter);
+}
+.anime-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  width: min(1200px, 100%);
+}
+.anime-hero__title {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+.anime-hero__kicker {
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  background: var(--red);
+}
+.anime-hero__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 1.5rem + 9vw, 10.5rem);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-shadow:
+    4px 0 rgb(216 55 42 / 0.55),
+    -2px 0 rgb(127 214 106 / 0.18),
+    0 8px 30px rgb(0 0 0 / 0.7);
+}
+.anime-hero__name span {
+  display: block;
+}
+.anime-hero__last {
+  color: var(--red);
+  text-shadow: 6px 6px 0 var(--ink);
+}
+.anime-hero__bar {
+  display: block;
+  width: 100%;
+  height: 12px;
+  transform-origin: 0 50%;
+  background: repeating-linear-gradient(-45deg, var(--red-deep) 0 14px, var(--ink) 14px 22px);
+  border: 2px solid var(--paper);
+}
+.anime-hero__role {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.anime-hero__tagline {
+  font-size: var(--fs-xl);
+  font-style: italic;
+  color: var(--text-dim);
+}
+.anime-hero__years {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--paper);
+  background: var(--ink);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.anime-hero__years-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  color: var(--red);
+  letter-spacing: 0;
+}
+.anime-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.anime-hero__file {
+  --text: #14110d;
+  --text-dim: #3b352c;
+  rotate: 2deg;
+  padding: var(--space-5);
+  color: var(--text);
+  background: var(--paper);
+  border: 3px solid var(--ink-2);
+  box-shadow: 9px 9px 0 var(--red-deep);
+}
+.anime-hero__file-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  border-bottom: 2px solid var(--ink-2);
+  padding-bottom: var(--space-2);
+}
+.anime-hero__stamp {
+  padding: 0.1rem 0.5rem;
+  border: 2px solid #b8281d;
+  color: #b8281d;
+  rotate: -6deg;
+}
+.anime-hero__monogram {
+  margin: var(--space-3) 0;
+  font-family: var(--font-display);
+  font-size: 5.5rem;
+  line-height: 1;
+  color: var(--ink-2);
+  -webkit-text-stroke: 0;
+  text-shadow: 4px 4px 0 #b8281d;
+}
+.anime-hero__fields {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.anime-hero__fields div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px dashed rgb(20 17 13 / 0.35);
+}
+.anime-hero__fields dt {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6a6152;
+}
+.anime-hero__fields dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .anime-hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .anime-hero__file {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .anime-hero__actions .action {
+    width: 100%;
+  }
+  .anime-hero__role {
+    font-size: var(--fs-md);
+    letter-spacing: 0.12em;
+  }
+}
+
+/* ============ Shared sections, manga presentation ============ */
+
+/* Narration boxes: headings sit in ink caption boxes over the art. */
+[data-universe='anime'] .section-header {
+  padding: var(--space-5);
+  background: var(--ink);
+  border: 3px solid var(--paper);
+  box-shadow: 8px 8px 0 var(--red-deep);
+}
+[data-universe='anime'] .section-header__meta::before {
+  content: 'FILE ';
+}
+[data-universe='anime'] .section-header__meta {
+  justify-self: start;
+  padding: 0.2rem 0.6rem;
+  background: var(--red);
+  color: var(--ink);
+  font-weight: 700;
+}
+[data-universe='anime'] .section-header__title {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+  text-shadow: 3px 0 rgb(216 55 42 / 0.45);
+}
+[data-universe='anime'] .section-header__lead {
+  text-shadow: none;
+}
+[data-universe='anime'] .list-title {
+  justify-self: start;
+}
+[data-universe='anime'] .section__inner > .list-title,
+[data-universe='anime'] .disclaimer {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.35rem 0.7rem;
+  background: var(--ink);
+  border: 2px solid var(--paper);
+}
+[data-universe='anime'] .disclaimer {
+  color: var(--text-dim);
+}
+
+/* Panels become printed manga frames: paper, ink border, hard offset shadow, screen tone. */
+[data-universe='anime'] .panel {
+  --text: #14110d;
+  --text-dim: #3b352c;
+  --text-faint: #625a4c;
+  --panel-accent: #b8281d;
+  --accent: #b8281d;
+  --line: rgb(20 17 13 / 0.3);
+  --line-strong: #14110d;
+  color: var(--text);
+  background: var(--paper);
+  border: 3px solid var(--ink-2);
+  clip-path: none;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+[data-universe='anime'] .panel[data-accent='magenta'] {
+  --panel-accent: #a8460f;
+}
+[data-universe='anime'] .panel[data-accent='amber'] {
+  --panel-accent: #8a5a00;
+}
+[data-universe='anime'] .panel[data-accent='violet'] {
+  --panel-accent: #2f6b22;
+}
+[data-universe='anime'] .panel::before {
+  top: -3px;
+  right: -3px;
+  left: auto;
+  width: 84px;
+  height: 84px;
+  background: radial-gradient(circle, rgb(20 17 13 / 0.22) 1.5px, transparent 1.7px) 0 0 / 8px 8px;
+  box-shadow: none;
+  mask: linear-gradient(225deg, #000 30%, transparent 70%);
+  -webkit-mask: linear-gradient(225deg, #000 30%, transparent 70%);
+}
+[data-universe='anime'] .panel::after {
+  display: none;
+}
+[data-universe='anime'] .step-card__index,
+[data-universe='anime'] .milestone__dates {
+  justify-self: start;
+  width: fit-content;
+  padding: 0.15rem 0.5rem;
+  background: var(--panel-accent);
+  color: var(--paper);
+  font-weight: 700;
+}
+[data-universe='anime'] .step-card__title,
+[data-universe='anime'] .milestone__role,
+[data-universe='anime'] .domain__title,
+[data-universe='anime'] .archive__head h3,
+[data-universe='anime'] .notes summary {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+[data-universe='anime'] .milestone__company {
+  color: var(--text-dim);
+}
+[data-universe='anime'] .domain__card {
+  border-left-width: 10px;
+}
+[data-universe='anime'] .domain[data-accent] .domain__card {
+  border-left-color: var(--ink-2);
+}
+[data-universe='anime'] .domain__stack {
+  color: #a8460f;
+}
+[data-universe='anime'] .tech-tag {
+  border: 2px solid var(--ink-2);
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+}
+[data-universe='anime'] .scale__figures div,
+[data-universe='anime'] .agents__list div {
+  border: 2px solid var(--ink-2);
+  background: var(--paper-2);
+}
+[data-universe='anime'] .agents__list dt {
+  color: #2f6b22;
+}
+[data-universe='anime'] .archive__code {
+  border: 2px solid var(--ink-2);
+  background: var(--ink-2);
+  color: var(--paper);
+}
+[data-universe='anime'] [data-level='core'] {
+  --level: #b8281d;
+}
+[data-universe='anime'] [data-level='professional'] {
+  --level: #a8460f;
+}
+[data-universe='anime'] [data-level='additional'] {
+  --level: #4e473c;
+}
+[data-universe='anime'] [data-level='learning'] {
+  --level: #2f6b22;
+}
+
+/* Alternating tilt: frames laid onto the page by hand. */
+[data-universe='anime'] .sequence__step:nth-child(odd) .step-card,
+[data-universe='anime'] .timeline__item:nth-child(odd) .milestone,
+[data-universe='anime'] .archive__row:nth-child(odd) .archive__card {
+  rotate: -0.7deg;
+}
+[data-universe='anime'] .sequence__step:nth-child(even) .step-card,
+[data-universe='anime'] .timeline__item:nth-child(even) .milestone,
+[data-universe='anime'] .archive__row:nth-child(even) .archive__card {
+  rotate: 0.6deg;
+}
+
+/* Career rail in red ink */
+[data-universe='anime'] .timeline::before {
+  width: 4px;
+  background: repeating-linear-gradient(180deg, var(--red-deep) 0 18px, transparent 18px 26px);
+}
+[data-universe='anime'] .timeline__item::before {
+  width: 14px;
+  height: 14px;
+  left: 4px;
+  rotate: 0deg;
+  border: 3px solid var(--paper);
+  background: var(--red-deep);
+}
+
+/* Actions */
+[data-universe='anime'] .action {
+  clip-path: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: var(--fs-sm);
+  border: 2px solid var(--paper);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 4px 4px 0 var(--red-deep);
+  transition:
+    transform var(--dur-fast),
+    box-shadow var(--dur-fast),
+    background var(--dur-fast);
+}
+[data-universe='anime'] .action:hover {
+  background: var(--ink-2);
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--red-deep);
+}
+[data-universe='anime'] .action:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--red-deep);
+}
+[data-universe='anime'] .action--primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--paper);
+}
+[data-universe='anime'] .action--primary:hover {
+  background: #ff7563;
+  box-shadow: 6px 6px 0 var(--paper);
+}
+
+/* Recruiter brief: a printed dossier */
+[data-universe='anime'] .brief {
+  --text: #14110d;
+  --text-dim: #3b352c;
+  --text-faint: #625a4c;
+  --cyan: #b8281d;
+  --line: rgb(20 17 13 / 0.3);
+  color: var(--text);
+  background: var(--paper);
+  border: 4px solid var(--ink-2);
+  box-shadow: 12px 12px 0 var(--red-deep);
+}
+[data-universe='anime'] .brief::backdrop {
+  background: rgb(11 10 9 / 0.85);
+}
+[data-universe='anime'] .brief h2 {
+  font-weight: 400;
+  text-transform: uppercase;
+}
+[data-universe='anime'] .brief .tech-tag {
+  border: 2px solid var(--ink-2);
+  background: transparent;
+  color: var(--text);
+}
+[data-universe='anime'] .brief .action {
+  border-color: var(--ink-2);
+  box-shadow: 3px 3px 0 var(--ink-2);
+}
+[data-universe='anime'] .brief .action--primary {
+  border-color: var(--ink-2);
+}
+
+/* Contact: the closing page */
+[data-universe='anime'] .contact__panel {
+  padding: var(--space-7) var(--space-5);
+  background: var(--ink);
+  border: 3px solid var(--paper);
+  box-shadow: 10px 10px 0 var(--red-deep);
+}
+[data-universe='anime'] .contact__name {
+  font-weight: 400;
+  text-shadow: 4px 0 rgb(216 55 42 / 0.5);
+}
+[data-universe='anime'] .contact__tagline {
+  font-weight: 400;
+  color: var(--red);
+}
+[data-universe='anime'] .site-footer {
+  width: fit-content;
+  padding: var(--space-3) var(--space-4);
+  background: var(--ink);
+  border: 2px solid var(--line);
+}
+[data-universe='anime'] .skip-link {
+  background: var(--red);
+  color: var(--ink);
+}

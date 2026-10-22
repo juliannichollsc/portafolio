@@ -1,0 +1,93 @@
+/*
+ * Design tokens. Color roles:
+ *  cyan    — active systems, navigation, focus
+ *  magenta — transitions and special highlights
+ *  violet  — AI-related environments
+ *  amber   — events, warnings, audit
+ *  neutral — professional content
+ * Breakpoints (used literally in media queries): 640px, 900px, 1200px.
+ */
+:root {
+  color-scheme: dark;
+
+  --bg-0: #04050c;
+  --bg-1: #0a1030;
+  --bg-2: #1b1452;
+
+  --surface: rgb(6 9 24 / 0.86);
+  --surface-strong: rgb(6 9 24 / 0.93);
+  --surface-raised: rgb(14 20 48 / 0.85);
+
+  --line: rgb(130 160 255 / 0.18);
+  --line-strong: rgb(45 226 255 / 0.55);
+
+  --text: #e8ecf8;
+  --text-dim: #a6aecb;
+  --text-faint: #7a84a6;
+
+  --cyan: #2de2ff;
+  --magenta: #ff4fd2;
+  --violet: #a988ff;
+  --amber: #ffb84d;
+
+  --accent: var(--cyan);
+
+  --glow-sm: 0 0 12px rgb(45 226 255 / 0.25);
+  --glow-md: 0 0 28px rgb(45 226 255 / 0.3);
+  --text-glow: 0 0 22px rgb(45 226 255 / 0.35);
+
+  --font-display: 'Chakra Petch', 'Inter Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  --fs-hero: clamp(2.6rem, 1rem + 7.5vw, 8.25rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  --gutter: clamp(16px, 4vw, 48px);
+  --content-max: 1280px;
+  --column: 36rem;
+  --nav-h: 64px;
+
+  --cut: 12px;
+  --border: 1px solid var(--line);
+
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 700ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --z-world: 0;
+  --z-overlay: 1;
+  --z-content: 10;
+  --z-rail: 40;
+  --z-nav: 50;
+  --z-dialog: 100;
+
+  /* Scroll distance given to each narrative step (desktop). */
+  --step-h: 40vh;
+  --step-h-career: 32vh;
+  --step-h-domain: 22vh;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --nav-h: 56px;
+    --step-h: 34vh;
+    --step-h-career: 22vh;
+    --step-h-domain: 14vh;
+  }
+}
