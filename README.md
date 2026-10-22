@@ -89,18 +89,3 @@ Facts come from the 2026 English CVs (`~/Descargas/JNC-CV-English-2026.pdf`, the
 and Oct-07 variants) and the portfolio brief. The downloadable CV is the real
 `JNC-CV-English-2026.pdf`, copied to `public/cv/Julian-Nicholls-CV-2026.pdf`.
 The phone number in the CV is intentionally **not** published on the site.
-
-Unresolved conflicts — please confirm:
-
-| Item                          | Sources disagree                                                                 | Used           |
-| ----------------------------- | -------------------------------------------------------------------------------- | -------------- |
-| HomePower start date          | Brief: Jul 2024 · all CVs: Jul 2025 (Smart Solutions ends Jun 2025)               | Jul 2025       |
-| AI Engineer (freelance) start | Sep-01 CV: Aug 2025 · Sep-22 and Oct-07 CVs: Aug 2026                             | Aug 2026       |
-| GitHub handle                 | Oct-07 CV: `jnichollsc` (does not exist) · other CVs: `juliannichollsc` (verified) | juliannichollsc |
-
-LinkedIn (`/in/jnichollsc/`) returns a redirect to the login wall for anonymous requests,
-so it could not be fully verified automatically.
-
-No metrics, client names, screenshots or outcomes were invented. Architecture scale
-figures (≈13 HTTP modules, 30+ entity modules, 45+ tables) are labelled as scale, not
-performance. The 3D scenes are explanatory models, labelled as such.
