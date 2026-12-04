@@ -31,6 +31,8 @@ export interface Profile {
   languages: { name: string; level: string }[];
   summary: string[];
   links: ProfileLinks;
+  /** Public paths to the cut-out (transparent PNG) portraits, one per visual universe. */
+  portraits: { anime: string; cyberpunk: string };
   education: { institution: string; title: string }[];
   certifications: { name: string; issuer: string; status?: 'in-progress' }[];
 }

@@ -45,9 +45,15 @@ export function AnimeHero({ reducedMotion, onOpenBrief }: AnimeHeroProps) {
         <div className="anime-hero__grid">
           <div className="anime-hero__title">
             <p className="anime-hero__kicker mono">PERSONNEL FILE // ENGINEERING DIVISION</p>
-            <h1 id="boot-title" className="anime-hero__name">
-              <span>Julian</span> <span className="anime-hero__last">Nicholls</span>
-            </h1>
+            <div className="anime-hero__head">
+              <h1 id="boot-title" className="anime-hero__name">
+                <span>Julian</span> <span className="anime-hero__last">Nicholls</span>
+              </h1>
+              {/* Narrow screens hide the file, so the portrait moves beside the name (only one is ever displayed). */}
+              <figure className="anime-hero__photo anime-hero__photo--inline">
+                <img src={profile.portraits.anime} alt={`Portrait of ${profile.name}`} width={506} height={506} decoding="async" />
+              </figure>
+            </div>
             <span className="anime-hero__bar" aria-hidden="true" />
             <p className="anime-hero__role">{profile.headline}</p>
             <p className="anime-hero__tagline">Building systems. Connecting worlds.</p>
@@ -76,9 +82,14 @@ export function AnimeHero({ reducedMotion, onOpenBrief }: AnimeHeroProps) {
               <span>FILE JN-{firstYear}</span>
               <span className="anime-hero__stamp">ACTIVE</span>
             </p>
-            <p className="anime-hero__monogram" aria-hidden="true">
-              JN
-            </p>
+            <div className="anime-hero__id">
+              <figure className="anime-hero__photo">
+                <img src={profile.portraits.anime} alt={`Portrait of ${profile.name}`} width={506} height={506} decoding="async" />
+              </figure>
+              <p className="anime-hero__monogram" aria-hidden="true">
+                JN
+              </p>
+            </div>
             <dl className="anime-hero__fields">
               <div>
                 <dt className="mono">Designation</dt>

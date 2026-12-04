@@ -28,6 +28,10 @@ export const profile: Profile = {
     email: 'juliannichollsc@gmail.com',
     cv: '/cv/Julian-Nicholls-CV-2026.pdf',
   },
+  portraits: {
+    anime: '/03_jacket_red.png',
+    cyberpunk: '/02_shirt_purple.png',
+  },
   education: [{ institution: 'SENA', title: 'Software Programming Technician' }],
   certifications: [
     { name: 'Claude 101', issuer: 'Anthropic' },

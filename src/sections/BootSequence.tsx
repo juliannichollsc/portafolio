@@ -42,9 +42,14 @@ export function BootSequence({ reducedMotion, onOpenBrief }: BootSequenceProps) 
             <span>&gt; sys.boot · node MDE · {profile.coordinates}</span>
             <span>&gt; loading profile: julian_nicholls … ok</span>
           </p>
-          <h1 id="boot-title" className="boot__name">
-            <span className="boot__first">Julian</span> <span className="boot__last">Nicholls</span>
-          </h1>
+          <div className="boot__id">
+            <figure className="boot__portrait">
+              <img src={profile.portraits.cyberpunk} alt={`Portrait of ${profile.name}`} width={506} height={507} decoding="async" />
+            </figure>
+            <h1 id="boot-title" className="boot__name">
+              <span className="boot__first">Julian</span> <span className="boot__last">Nicholls</span>
+            </h1>
+          </div>
           <p className="boot__role">{profile.headline}</p>
           <p className="boot__disciplines mono">{profile.disciplines.join(' / ')}</p>
           <p className="boot__years">

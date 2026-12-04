@@ -483,8 +483,49 @@
   color: #b8281d;
   rotate: -6deg;
 }
+/* ID photo: the cut-out portrait over a red screentone, framed like a pasted-in print. */
+.anime-hero__id {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 var(--space-3);
+}
+.anime-hero__photo {
+  position: relative;
+  flex: none;
+  width: clamp(120px, 11vw, 160px);
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  rotate: -3deg;
+  border: 3px solid var(--ink-2);
+  background:
+    radial-gradient(rgb(11 10 9 / 0.38) 1.2px, transparent 1.7px) 0 0 / 7px 7px,
+    linear-gradient(160deg, var(--red) 0%, var(--red-deep) 70%);
+  box-shadow: 6px 6px 0 var(--ink-2);
+}
+.anime-hero__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: contrast(1.08) saturate(1.05);
+}
+/* Print halftone over the photo so it sits in the same ink as the rest of the page. */
+.anime-hero__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(rgb(11 10 9 / 0.22) 0.8px, transparent 1.2px) 0 0 / 4px 4px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.anime-hero__photo--inline {
+  display: none;
+}
 .anime-hero__monogram {
-  margin: var(--space-3) 0;
+  margin: 0;
   font-family: var(--font-display);
   font-size: 5.5rem;
   line-height: 1;
@@ -521,6 +562,20 @@
   }
   .anime-hero__file {
     display: none;
+  }
+  .anime-hero__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-3);
+    width: 100%;
+  }
+  .anime-hero__photo--inline {
+    display: block;
+    justify-self: end;
+    width: min(100%, clamp(96px, 28vw, 220px));
+    border-color: var(--paper);
+    box-shadow: 6px 6px 0 var(--red-deep);
   }
 }
 @media (max-width: 640px) {
